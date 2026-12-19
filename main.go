@@ -1,9 +1,6 @@
 package main
 
-import (
-	"errors"
-	"fmt"
-)
+import "fmt"
 
 func help() {
 	fmt.Println("usage:")
@@ -35,8 +32,7 @@ func main() {
 	}
 
 	if choice < 1 || choice > len(options) {
-		err := errors.New("invalid option")
-		fmt.Println(err)
+		fmt.Println("invalid option")
 		return
 	}
 
