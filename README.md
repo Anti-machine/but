@@ -136,6 +136,8 @@ type: description
 | `change` | Changing an existing feature, file or function |
 | `fix` | Fixing a bug or issue |
 
+When creating a pull request, assign the label that matches the pull request type.
+
 ### Formatting rules
 
 - Use lowercase for the pull request type and description, except when preserving the correct capitalization of file names.
