@@ -5,6 +5,13 @@ import (
 	"fmt"
 )
 
+func help() {
+	fmt.Println("usage:")
+	fmt.Println("input the command\nnumber to run the\ncommand listed\nnext to it\n")
+	fmt.Println("commands:")
+	fmt.Println("help\thelp page")
+}
+
 func main() {
 	var choice int
 
@@ -33,5 +40,8 @@ func main() {
 		return
 	}
 
-	fmt.Println("going to", options[choice-1]) // placeholder
+	switch choice {
+	case 1:
+		help()
+	}
 }
