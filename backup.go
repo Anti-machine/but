@@ -1,5 +1,10 @@
 package main
 
+import (
+	"io/fs"
+	"path/filepath"
+)
+
 type backup struct {
 	name string
 	path string // full path
@@ -7,3 +12,38 @@ type backup struct {
 }
 
 var backups []backup
+
+func getSize(path string) (int64, error) {
+	var size int64
+
+	err := filepath.WalkDir(path, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if !d.IsDir() {
+			info, err := d.Info()
+			if err != nil {
+				return err
+			}
+
+			size += info.Size()
+		}
+
+		return nil
+	})
+
+	return size / 1024, err
+}
+
+func newBackup(thisBackup backup) error {
+	size, err := getSize(thisBackup.path)
+	if err != nil {
+		return err
+	}
+
+	thisBackup.size = size
+	backups = append(backups, thisBackup)
+
+	return nil
+}
