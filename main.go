@@ -7,6 +7,7 @@ func help() {
 	fmt.Println("input the command\nnumber to run the\ncommand listed\nnext to it\n")
 	fmt.Println("commands:")
 	fmt.Println("help\thelp page")
+	fmt.Println("----------------")
 }
 
 func main() {
@@ -28,18 +29,19 @@ func main() {
 
 	_, err := fmt.Scanln(&choice)
 	if err != nil {
-		fmt.Println("invalid input:", err)
-		return
+		fmt.Println("----------------")
+		main()
 	}
 
 	if choice < 1 || choice > len(options) {
-		fmt.Println("invalid option")
-		return
+		fmt.Println("----------------")
+		main()
 	}
 
 	switch choice {
 	case 1:
 		help()
+		main()
 	case 2:
 		return
 	}
