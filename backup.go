@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"io/fs"
 	"path/filepath"
 )
@@ -10,8 +11,6 @@ type backup struct {
 	path string // full path
 	size int64  // kilobytes
 }
-
-var backups []backup
 
 func getSize(path string) (int64, error) {
 	var size int64
@@ -36,7 +35,7 @@ func getSize(path string) (int64, error) {
 	return size / 1024, err
 }
 
-func newBackup(thisBackup backup) error {
+func newBackup(backups []backup, thisBackup backup) error {
 	size, err := getSize(thisBackup.path)
 	if err != nil {
 		return err
@@ -48,7 +47,7 @@ func newBackup(thisBackup backup) error {
 	return nil
 }
 
-func deleteBackup(pos int) {
+func deleteBackup(backups []backup, pos int) {
 	if pos < 0 || pos >= len(backups) {
 		return
 	}

@@ -21,9 +21,11 @@ func help() {
 
 func main() {
 	var choice int
+	var backups []backup
 
 	title := "but backup util"
 	options := []string{
+		"list",
 		"help",
 		"exit",
 	}
@@ -51,9 +53,12 @@ func main() {
 
 	switch choice {
 	case 1:
-		help()
+		DisplayBackups(backups)
 		main()
 	case 2:
+		help()
+		main()
+	case 3:
 		return
 	}
 }
