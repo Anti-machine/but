@@ -15,6 +15,7 @@ func main() {
 	title := "but backup util"
 	options := []string{
 		"help",
+		"exit",
 	}
 
 	fmt.Printf("%s\n\n", title)
@@ -39,5 +40,7 @@ func main() {
 	switch choice {
 	case 1:
 		help()
+	case 2:
+		return
 	}
 }
