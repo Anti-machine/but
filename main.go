@@ -14,9 +14,9 @@ func clsscrn() {
 
 func help() {
 	fmt.Println("usage:")
-	fmt.Println("input the command\nnumber to run the\ncommand listed\nnext to it\n")
-	fmt.Println("commands:")
-	fmt.Println("help\thelp page")
+	fmt.Println("\tinput the command\n\tnumber to run the\n\tcommand listed\n\tnext to it")
+	fmt.Println("\ncommands:")
+	fmt.Println("\thelp\thelp page")
 }
 
 func main() {
