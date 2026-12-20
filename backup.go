@@ -35,24 +35,24 @@ func getSize(path string) (int64, error) {
 	return size / 1024, err
 }
 
-func newBackup(backups []backup, thisBackup backup) error {
+func newBackup(backups []backup, thisBackup backup) ([]backup, error) {
 	size, err := getSize(thisBackup.path)
 	if err != nil {
-		return err
+		return backups, err
 	}
 
 	thisBackup.size = size
 	backups = append(backups, thisBackup)
 
-	return nil
+	return backups, nil
 }
 
-func deleteBackup(backups []backup, pos int) {
+func deleteBackup(backups []backup, pos int) []backup {
 	if pos < 0 || pos >= len(backups) {
-		return
+		return backups
 	}
 
-	backups = append(backups[:pos], backups[pos+1:]...)
+	return append(backups[:pos], backups[pos+1:]...)
 }
 
 func DisplayBackups(backups []backup) {
