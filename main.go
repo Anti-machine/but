@@ -20,40 +20,33 @@ func help() {
 }
 
 func main() {
-	var choice int
-
+	var backups []backup
 	title := "but backup util"
-	options := []string{
-		"help",
-		"exit",
-	}
+	options := []string{"list", "help", "exit"}
 
-	fmt.Printf("%s\n\n", title)
+	for {
+		fmt.Printf("%s\n\n", title)
+		for i, option := range options {
+			fmt.Printf("[%d] %s\n", i+1, option)
+		}
 
-	for i, option := range options {
-		fmt.Printf("[%d] %s\n", i+1, option)
-	}
+		fmt.Print("\n> ")
 
-	fmt.Print("\n> ")
+		var choice int
+		if _, err := fmt.Scanln(&choice); err != nil ||
+			choice < 1 || choice > len(options) {
+			clsscrn()
+			fmt.Println("input error")
+			continue
+		}
 
-	_, err := fmt.Scanln(&choice)
-	if err != nil {
-		clsscrn()
-		fmt.Println("input error")
-		main()
-	}
-
-	if choice < 1 || choice > len(options) {
-		clsscrn()
-		fmt.Println("input error")
-		main()
-	}
-
-	switch choice {
-	case 1:
-		help()
-		main()
-	case 2:
-		return
+		switch choice {
+		case 1:
+			DisplayBackups(backups)
+		case 2:
+			help()
+		case 3:
+			return
+		}
 	}
 }
