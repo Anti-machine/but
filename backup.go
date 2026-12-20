@@ -52,7 +52,10 @@ func deleteBackup(backups []backup, pos int) []backup {
 		return backups
 	}
 
-	return append(backups[:pos], backups[pos+1:]...)
+	result := make([]backup, 0, len(backups)-1)
+	result = append(result, backups[:pos]...)
+	result = append(result, backups[pos+1:]...)
+	return result
 }
 
 func DisplayBackups(backups []backup) {
