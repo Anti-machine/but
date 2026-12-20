@@ -47,3 +47,11 @@ func newBackup(thisBackup backup) error {
 
 	return nil
 }
+
+func deleteBackup(pos int) {
+	if pos < 0 || pos >= len(backups) {
+		return
+	}
+
+	backups = append(backups[:pos], backups[pos+1:]...)
+}
