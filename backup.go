@@ -55,3 +55,13 @@ func deleteBackup(pos int) {
 
 	backups = append(backups[:pos], backups[pos+1:]...)
 }
+
+func DisplayBackups(backups []backup) {
+	lastPos := len(backups) - 1
+
+	fmt.Println("backups:")
+
+	for n := 0; n <= lastPos; n++ {
+		fmt.Printf("\t[%v KB] %v\n", backups[n].size, backups[n].name)
+	}
+}
