@@ -1,13 +1,22 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+	"os/exec"
+)
+
+func clsscrn() {
+	cmd := exec.Command("clear")
+	cmd.Stdout = os.Stdout
+	cmd.Run()
+}
 
 func help() {
 	fmt.Println("usage:")
 	fmt.Println("input the command\nnumber to run the\ncommand listed\nnext to it\n")
 	fmt.Println("commands:")
 	fmt.Println("help\thelp page")
-	fmt.Println("----------------")
 }
 
 func main() {
@@ -29,12 +38,14 @@ func main() {
 
 	_, err := fmt.Scanln(&choice)
 	if err != nil {
-		fmt.Println("----------------")
+		clsscrn()
+		fmt.Println("input error")
 		main()
 	}
 
 	if choice < 1 || choice > len(options) {
-		fmt.Println("----------------")
+		clsscrn()
+		fmt.Println("input error")
 		main()
 	}
 
