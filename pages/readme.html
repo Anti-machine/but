@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>but</title>
+    </head>
+    <body>
+        <h1>but</h1>
+        <p>
+            but (lowercase) stands for backup util and is a simple tool for
+            creating backups of directories (with eventually more features).
+        </p>
+        <h2>Commit message style</h2>
+        <p>Commit messages must follow this format:</p>
+        <pre><code class="language-text">type: description
+</code></pre>
+        <h3>Commit types</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>add</code></td>
+                    <td>Adding a feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>remove</code></td>
+                    <td>Removing a feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>change</code></td>
+                    <td>Changing an existing feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>fix</code></td>
+                    <td>Fixing a bug or issue</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Formatting rules</h3>
+        <ul>
+            <li>
+                Use lowercase for the commit type and description, except when
+                preserving the correct capitalization of file names.
+            </li>
+            <li>Separate the type and description with <code>: </code>.</li>
+            <li>Do not end commit messages with a period.</li>
+            <li>Keep descriptions short and clear.</li>
+            <li>
+                Use the correct file name and capitalization when referencing a
+                file.
+            </li>
+        </ul>
+        <h3>Capitalization rules</h3>
+        <ul>
+            <li>
+                Always write the project name as <code>but</code>, never
+                <code>But</code> or <code>BUT</code>.
+            </li>
+            <li>Use lowercase for commit types and descriptions.</li>
+            <li>
+                Preserve the correct capitalization of file names and
+                extensions.
+            </li>
+            <li>
+                Always use lowercase for names in descriptions, including proper
+                names.
+            </li>
+            <li>Do not capitalize words unnecessarily.</li>
+        </ul>
+        <h3>Examples</h3>
+        <p><strong>Good:</strong></p>
+        <pre><code class="language-text">add: add uninstaller
+remove: remove unused function
+change: update backup logic
+fix: fix cli crash
+change: update README.md
+</code></pre>
+        <p><strong>Bad:</strong></p>
+        <pre><code class="language-text">Add: Add uninstaller.
+add - add uninstaller
+FIX: fix cli crash
+change: update readme.md
+change: Update README.md
+</code></pre>
+        <h2>Branch naming style</h2>
+        <p>Branch names must follow this format:</p>
+        <pre><code class="language-text">type/description
+</code></pre>
+        <h3>Branch types</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>feature</code></td>
+                    <td>Adding a feature or functionality</td>
+                </tr>
+                <tr>
+                    <td><code>fix</code></td>
+                    <td>Fixing a bug or issue</td>
+                </tr>
+                <tr>
+                    <td><code>change</code></td>
+                    <td>Changing existing functionality</td>
+                </tr>
+                <tr>
+                    <td><code>remove</code></td>
+                    <td>Removing a feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>docs</code></td>
+                    <td>Documentation changes</td>
+                </tr>
+                <tr>
+                    <td><code>refactor</code></td>
+                    <td>Restructuring code without changing functionality</td>
+                </tr>
+                <tr>
+                    <td><code>test</code></td>
+                    <td>Adding or changing tests</td>
+                </tr>
+                <tr>
+                    <td><code>chore</code></td>
+                    <td>Repository maintenance and configuration changes</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Formatting rules</h3>
+        <ul>
+            <li>
+                Use lowercase for the branch type and description, except when
+                preserving the correct capitalization of file names.
+            </li>
+            <li>Separate the type and description with <code>/</code>.</li>
+            <li>Use hyphens to separate words in descriptions.</li>
+            <li>Keep descriptions short and clear.</li>
+            <li>
+                Use the correct file name and capitalization when referencing a
+                specific file.
+            </li>
+        </ul>
+        <h3>Capitalization rules</h3>
+        <ul>
+            <li>Use lowercase for branch types and descriptions.</li>
+            <li>
+                Preserve the correct capitalization of file names and
+                extensions.
+            </li>
+            <li>
+                Always use lowercase for names in descriptions, including proper
+                names.
+            </li>
+            <li>Do not capitalize words unnecessarily.</li>
+            <li>Always write the project name as <code>but</code>.</li>
+        </ul>
+        <h3>Examples</h3>
+        <p><strong>Good:</strong></p>
+        <pre><code class="language-text">feature/backup-creation
+fix/cli-crash
+change/backup-logic
+remove/unused-function
+docs/update-readme
+refactor/database
+test/backup-creation
+change/README.md
+chore/update-pip
+chore/initial-files
+</code></pre>
+        <p><strong>Bad:</strong></p>
+        <pre><code class="language-text">Feature/BackupCreation
+fix-cli-crash
+CHANGE/backup-logic
+docs/Update-README
+chore/ update-pip
+docs/update-readme.MD
+chore/update-Pip
+</code></pre>
+        <h2>Pull request style</h2>
+        <p>Pull request titles must follow this format:</p>
+        <pre><code class="language-text">type: description
+</code></pre>
+        <h3>Pull request types</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>add</code></td>
+                    <td>Adding a feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>remove</code></td>
+                    <td>Removing a feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>change</code></td>
+                    <td>Changing an existing feature, file or function</td>
+                </tr>
+                <tr>
+                    <td><code>fix</code></td>
+                    <td>Fixing a bug or issue</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            When creating a pull request, assign the label that matches the pull
+            request type.
+        </p>
+        <h3>Formatting rules</h3>
+        <ul>
+            <li>
+                Use lowercase for the pull request type and description, except
+                when preserving the correct capitalization of file names.
+            </li>
+            <li>Separate the type and description with <code>: </code>.</li>
+            <li>Keep titles short and clear.</li>
+            <li>
+                Use the correct file name and capitalization when referencing a
+                file.
+            </li>
+            <li>
+                The pull request body must contain the following sections:
+                <ul>
+                    <li>
+                        <strong>Description:</strong> A clear description of the
+                        changes made, written in complete and grammatically
+                        correct sentences.
+                    </li>
+                    <li>
+                        <strong>Reason:</strong> An explanation of why the
+                        changes were made, written in complete and grammatically
+                        correct sentences.
+                    </li>
+                </ul>
+            </li>
+            <li>Include testing information when applicable.</li>
+            <li>Link related issues when applicable.</li>
+        </ul>
+        <h3>Capitalization rules</h3>
+        <ul>
+            <li>Use lowercase for pull request types and descriptions.</li>
+            <li>
+                Preserve the correct capitalization of file names and
+                extensions.
+            </li>
+            <li>
+                Always use lowercase for names in descriptions, including proper
+                names.
+            </li>
+            <li>Do not capitalize words unnecessarily.</li>
+            <li>Always write the project name as <code>but</code>.</li>
+        </ul>
+        <h3>Examples</h3>
+        <p><strong>Good title:</strong></p>
+        <pre><code class="language-text">add: add backup creation
+fix: fix cli crash
+change: update backup logic
+remove: remove unused function
+docs: update README.md
+</code></pre>
+        <p><strong>Bad title:</strong></p>
+        <pre><code class="language-text">Add: Add backup creation.
+FIX: fix cli crash
+change - update backup logic
+docs: update readme.md
+add: Add backup Creation
+</code></pre>
+        <p><strong>Good pull request body:</strong></p>
+        <ul>
+            <li>Description and reason should be bold text.</li>
+        </ul>
+        <p><strong>Description</strong></p>
+        <p>
+            Added basic directory backup creation. The tool can now copy a
+            selected directory to a specified destination.
+        </p>
+        <p><strong>Reason</strong></p>
+        <p>
+            This introduces the core functionality of <code>but</code> and
+            provides the foundation for future backup features.
+        </p>
+        <p><strong>Bad pull request body:</strong></p>
+        <p><strong>Description</strong></p>
+        <p>added backup stuff</p>
+        <p><strong>Reason</strong></p>
+        <p>needed it</p>
+        <h2>Acknowledgements</h2>
+        <p>
+            Thanks to
+            <a href="https://github.com/Centurion774477">Reece Turner</a> for
+            making a
+            <a href="https://github.com/wak6817/but-old/pull/21"
+                >pull request in the old GitHub repository</a
+            >. It gave me the inspiration to continue working on this project!
+        </p>
+    </body>
+</html>
