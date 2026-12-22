@@ -51,32 +51,8 @@ func getSize(path string) (int64, error) {
 	return size / 1024, err
 }
 
-// Create a new backup
-func NewBackup(path string) {
-	err := checkBackupsDir()
-	if err != nil {
-		fmt.Println("error checking backups directory:", err)
-		return
-	}
-
-	// TODO: check if the given path exists, is a directory, and isn't empty
-
-	var name       = filepath.Base(path)
-	var timestamp  = time.Now().Format("20060102")
-	var backupName = fmt.Sprintf("%s_%s.zip", name, timestamp)
-	
-	cmd := exec.Command("zip", "-r", filepath.Join(backupsPath, backupName), path)
-	err = cmd.Run()
-	if err != nil {
-		fmt.Println("error creating backup:", err)
-		return
-	}
-
-	fmt.Println("Successfully created backup:", backupName)
-}
-
 // Return a list of all backups in the backups directory
-func getBackups() []string {
+func GetBackups() []string {
 	err := checkBackupsDir()
 	if err != nil {
 		fmt.Println("error checking backups directory:", err)
@@ -97,10 +73,69 @@ func getBackups() []string {
 	return backups
 }
 
+func backupExists(name string) bool {
+	var backups = GetBackups()
+	for _, backup := range backups {
+		if backup == name {
+			return true
+		}
+	}
+
+	return false
+}
+
+/// End utility functions
+
+// Create a new backup
+func NewBackup(path string) {
+	err := checkBackupsDir()
+	if err != nil {
+		fmt.Println("error checking backups directory:", err)
+		return
+	}
+
+	// TODO: check if the given path exists, is a directory, and isn't empty
+
+	var name       = filepath.Base(path)
+	var timestamp  = time.Now().Format("20060102")
+	var backupName = fmt.Sprintf("%s_%s.zip", name, timestamp)
+
+	cmd := exec.Command("zip", "-r", filepath.Join(backupsPath, backupName), path)
+	err = cmd.Run()
+	if err != nil {
+		fmt.Println("error creating backup:", err)
+		return
+	}
+
+	fmt.Println("Successfully created backup:", backupName)
+}
+
+func DeleteBackup(name string) {
+	err := checkBackupsDir()
+	if err != nil {
+		fmt.Println("error checking backups directory:", err)
+		return
+	}
+
+	// Check if the backup exists
+	if !backupExists(name) {
+		fmt.Println("backup does not exist:", name)
+		return
+	}
+
+	err = os.Remove(filepath.Join(backupsPath, name))
+	if err != nil {
+		fmt.Println("error deleting backup:", err)
+		return
+	}
+
+	fmt.Println("Successfully deleted backup:", name)
+}
+
 // Print each backup in the backups directory
 func DisplayBackups() {
 	var backups []string
-	backups = getBackups()
+	backups = GetBackups()
 
 	if len(backups) == 0 {
 		fmt.Println("no backups found; you have no backups.")

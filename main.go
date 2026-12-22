@@ -6,6 +6,7 @@ import (
 	"os/exec"
 	"strings"
 	"bufio"
+	"strconv"
 )
 
 // A wrapper to run the 'clear' command; clear the display.
@@ -24,7 +25,7 @@ func help() {
 
 func main() {
 	title   := "\nbut backup util"
-	options := []string{"list", "help", "exit", "new backup"}
+	options := []string{"list", "help", "exit", "new backup", "delete backup"}
 
 	for {
 		fmt.Printf("%s\n\n", title)
@@ -57,6 +58,46 @@ func main() {
 			path     = strings.TrimSpace(path)
 
 			NewBackup(path)
+		case 5:
+			backups := GetBackups()
+			if len(backups) == 0 {
+				fmt.Println("no backups found; you have no backups.")
+				continue
+			}
+
+			// Format: id, backup-name
+			// This will be used for the input lookup later; the user inputs a number that corresponds to a path.
+			var backupsTable = make(map[int]string)
+
+			// Print each backup and, while we're at it, populate the backupsTable.
+			fmt.Println("Backups:")
+			var index int
+			for _, backup := range backups {
+				index += 1
+				fmt.Printf("\t[%d] - %s\n", index, backup)
+				backupsTable[index] = backup
+			}
+
+			fmt.Println("Backup to delete:")
+
+			reader  := bufio.NewReader(os.Stdin)
+			id, _   := reader.ReadString('\n')
+			id       = strings.TrimSpace(id)
+
+			var intId, err = strconv.Atoi(id)
+
+			if err != nil {
+				fmt.Println("Something went wrong")
+			}
+
+			var path, ok = backupsTable[intId]
+
+			if !ok {
+				fmt.Println("That is not a valid id — no backup corresponds to it.")
+				continue
+			}
+
+			DeleteBackup(path)
 		}
 	}
 }
