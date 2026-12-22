@@ -4,9 +4,12 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
+	"bufio"
 )
 
-func clsscrn() {
+// A wrapper to run the 'clear' command; clear the display.
+func clearScreen() {
 	cmd := exec.Command("clear")
 	cmd.Stdout = os.Stdout
 	cmd.Run()
@@ -20,9 +23,8 @@ func help() {
 }
 
 func main() {
-	var backups []backup
-	title := "but backup util"
-	options := []string{"list", "help", "exit"}
+	title   := "\nbut backup util"
+	options := []string{"list", "help", "exit", "new backup"}
 
 	for {
 		fmt.Printf("%s\n\n", title)
@@ -34,19 +36,27 @@ func main() {
 
 		var choice int
 		if _, err := fmt.Scanln(&choice); err != nil ||
-			choice < 1 || choice > len(options) {
-			clsscrn()
+		choice < 1 || choice > len(options) {
+			clearScreen()
 			fmt.Println("input error")
 			continue
 		}
 
 		switch choice {
 		case 1:
-			DisplayBackups(backups)
+			DisplayBackups()
 		case 2:
 			help()
 		case 3:
 			return
+		case 4:
+			fmt.Println("Directory to backup:")
+
+			reader  := bufio.NewReader(os.Stdin)
+			path, _ := reader.ReadString('\n')
+			path     = strings.TrimSpace(path)
+
+			NewBackup(path)
 		}
 	}
 }
